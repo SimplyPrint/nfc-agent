@@ -116,7 +116,7 @@ export function registerSimplyPrintTools(
         total_length_type: z.enum(['kg', 'g', 'meter', 'mm']).describe('Unit for total length'),
         total_length: z.number().positive().describe('Total filament amount'),
         left_length_type: z.enum(['kg', 'g', 'meter', 'mm', 'percent']).describe('Unit for remaining length'),
-        length_used: z.number().min(0).describe('Amount used'),
+        length_used: z.number().min(0).describe('Amount LEFT on the spool, in left_length_type; a new spool is 100 percent. Only with mm: the amount used'),
         amount: z.number().int().min(1).max(500).default(1).describe('Number of identical spools to create'),
         cost: z.number().optional().describe('Purchase price'),
         nfc_id: z.string().optional().describe('Pre-assign an NFC ID'),
